@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-210419-FADA-NoisyVoterRepetitionVariance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a connected, locally finite simple graph, possibly infinite, with at least one neighbor at each vertex. Choose a vertex $u$ and fix a noise parameter $0<\\varepsilon<1$ and a positive integer lag $d$. Initially the opinions $X_0(v)$ are independent fair bits. At each positive integer time $s$ and vertex $v$, independently sample a refresh indicator of law $\\mathrm{Bernoulli}(\\varepsilon)$, a fresh fair bit, and a uniformly chosen neighbor $w$ of $v$. All these inputs and the initial bits are mutually independent. In the synchronous update, $X_s(v)$ is the fresh bit on a refresh and is $X_{s-1}(w)$ otherwise.\n\nWrite $\\zeta_i=\\mathbf{1}_{\\{X_i(u)=X_{i+d}(u)\\}}$ and let $W_t=\\sum_{i=1}^{t}\\zeta_i$ be the number of repetitions at lag $d$ for start times $1$ through $t$. Can $\\operatorname{Var}(W_t)=o(t)$ as $t\\to\\infty$ for some such graph, observation vertex, noise, and lag?",
+          "title": "Can the repetition-count variance of the noisy voter model be sublinear?",
+          "value": "Equation (7) gives an upper bound of order $t$ for the unnormalized count. Ruling out sublinear variance selects the linear branch of Lemma 2.3 for every fixed positive lag."
+        },
+        "zh": {
+          "statement": "设 $G$ 为连通的局部有限简单图，允许是无限图，且每个顶点都有至少一个邻点。选取观测顶点 $u$，固定噪声参数 $0<\\varepsilon<1$ 和正整数滞后 $d$。初始意见 $X_0(v)$ 是相互独立的公平比特。对每个正整数时刻 $s$ 和顶点 $v$，分别抽取服从 $\\mathrm{Bernoulli}(\\varepsilon)$ 的重抽指示量、一个新的公平比特，以及从 $v$ 的邻点中均匀抽取的邻点 $w$。这些输入与初始比特在所有位置上相互独立。每一步同步更新。发生重抽时，$X_s(v)$ 取新的公平比特，否则取 $X_{s-1}(w)$。\n\n记 $\\zeta_i=\\mathbf{1}_{\\{X_i(u)=X_{i+d}(u)\\}}$，令 $W_t=\\sum_{i=1}^{t}\\zeta_i$ 为起始时刻从 $1$ 到 $t$、滞后为 $d$ 的重复计数。是否存在这样的图、观测顶点、噪声参数和滞后，使得 $t\\to\\infty$ 时 $\\operatorname{Var}(W_t)=o(t)$？",
+          "title": "带噪声投票模型的重复计数方差能否为次线性？",
+          "value": "式 (7) 给出未归一化重复计数方差的 $O(t)$ 上界。排除次线性方差，就能确定在每个固定的正滞后下都落入引理 2.3 的线性分支。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Itai Benjamini",
+          "Hagai Helman Tov",
+          "Maksim Zhukovskii"
+        ],
+        "locator": "§2.2, printed and PDF p. 6, the question immediately after equation (7) and before Lemma 2.3. The model is defined in §1, p. 2, and the positive lag and repetition indicator in §2, pp. 3–5.",
+        "path": "README.md",
+        "prior_credit": "Benjamini, Helman Tov and Zhukovskii prove the upper bound in equation (7) and the asymptotic dichotomy in Lemma 2.3. The fixed TrureTuring Lean declaration proves that the variance is never sublinear for this model at any vertex and positive lag, answering the question in the negative.",
+        "revision": "83472e1207a052a5dcc8c5b53a84545658d19bd2",
+        "sha256": "cf384bcc82f7454ed789c0c493d9e104932b1ec378207e1d2778d0548ec90862"
+      },
+      "state": "preparing",
+      "target_digest": "d548ec66c3c9bfb9dccdef468c7f87f1aabd589540410d63206c011ee49b5ad4"
+    }
+  }
 }
