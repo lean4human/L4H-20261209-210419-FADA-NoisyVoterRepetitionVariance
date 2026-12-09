@@ -24,6 +24,30 @@
           "value": "式 (7) 给出未归一化重复计数方差的 $O(t)$ 上界。排除次线性方差，就能确定在每个固定的正滞后下都落入引理 2.3 的线性分支。"
         }
       },
+      "review": {
+        "boundary_cases": "Noise is strictly between zero and one and lag is at least one. Uniform copying requires nonempty neighbor sets. The time-zero count is empty and the limit follows natural times tending to infinity.",
+        "correspondence": {
+          "conclusion": "There exist qualifying model and observation choices such that the variance of the count is little-o of t along natural time.",
+          "correspondence": "The input laws implement the p. 2 model, the recursion copies from the preceding time, and the indicator and sum give the statistic in equation (7). The existential target fixes the affirmative answer.",
+          "definitions": "Target.lean defines the graph model, four independent coordinate families, synchronous update, equality indicator and unnormalized closed-interval count.",
+          "hypotheses": "The graph is connected, simple and locally finite with nonempty neighbor sets. The model has independent inputs with the prescribed laws, strictly interior noise and a fixed positive integer lag.",
+          "reviewer": "site-review-Lj-RTJgqeWB2xRjvEcuxkApe93N_XZMyA5Zb-MmmIWI",
+          "scope": "This audit covers the discrete-time repetition variance question in §2.2. The rooted-graph distinguishability conjecture and the questions in §7 have separate scopes.",
+          "source_statement": "arXiv:2207.01224v2, §2.2, printed and PDF p. 6 asks whether the variance of the sum of the first t repetition indicators can be sublinear. The model and indicators come from §§1–2."
+        },
+        "dependencies": "The frozen target uses Mathlib for graph connectivity, probability laws, indexed independence, variance and filters. The later disproof belongs to the fixed TrureTuring declaration.",
+        "domains": "Finite and infinite locally finite connected simple graphs are admitted. The vertex belongs to the graph, and the chosen probability space and measure realize all input coordinates.",
+        "evidence": {
+          "audit_sha256": "b5501c81074e7b6079b588bc7cfd345c6a6fb48f4593b7ba4b6fe5a53bfa8bfd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4af25fc9ade132f4b3c8d84ef89c85eb09052cbf7b86767e994c15d035d4ea96"
+        },
+        "nonvacuity": "On the graph consisting of one edge take noise one half and lag one. Independent initial and fresh bits, independent Bernoulli refresh indicators and constant neighbor choices give the product model.",
+        "preparer": "site-publication-83472e1207a052a5dcc8c5b53a84545658d19bd2",
+        "reviewer": "site-review-Lj-RTJgqeWB2xRjvEcuxkApe93N_XZMyA5Zb-MmmIWI",
+        "source_sha256": "cf384bcc82f7454ed789c0c493d9e104932b1ec378207e1d2778d0548ec90862",
+        "target_digest": "d548ec66c3c9bfb9dccdef468c7f87f1aabd589540410d63206c011ee49b5ad4"
+      },
       "source": {
         "authors": [
           "Itai Benjamini",
@@ -36,7 +60,7 @@
         "revision": "83472e1207a052a5dcc8c5b53a84545658d19bd2",
         "sha256": "cf384bcc82f7454ed789c0c493d9e104932b1ec378207e1d2778d0548ec90862"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d548ec66c3c9bfb9dccdef468c7f87f1aabd589540410d63206c011ee49b5ad4"
     }
   }
