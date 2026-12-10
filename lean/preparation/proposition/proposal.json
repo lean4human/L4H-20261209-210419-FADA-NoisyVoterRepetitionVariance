@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a connected, locally finite simple graph, possibly infinite, with at least one neighbor at each vertex. Choose a vertex $u$",
+      "id": "graph-domain",
+      "lean_fragment": "  ∃ (V : Type) (G : SimpleGraph V) (localFinite : G.LocallyFinite)\n    (Ω : Type) (measurable : MeasurableSpace Ω),\n    letI : G.LocallyFinite := localFinite\n    letI : MeasurableSpace Ω := measurable\n    ∃ (P : Measure Ω) (M : NoisyVoterRepeatModel G P) (u : V) (d : ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "fix a noise parameter $0<\\varepsilon<1$ and a positive integer lag $d$.",
+      "id": "noise-and-lag",
+      "lean_fragment": "  ε : unitInterval\n  positiveNoise : 0 < (ε : ℝ)\n  belowOne : (ε : ℝ) < 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Initially the opinions $X_0(v)$ are independent fair bits.",
+      "id": "initial-opinions",
+      "lean_fragment": "  | .initial _ => bernoulliMeasure true false (⟨1/2, by norm_num, by norm_num⟩ : unitInterval)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each positive integer time $s$ and vertex $v$, independently sample a refresh indicator of law $\\mathrm{Bernoulli}(\\varepsilon)$, a fresh fair bit, and a uniformly chosen neighbor $w$ of $v$.",
+      "id": "update-input-laws",
+      "lean_fragment": "  | .fresh _ _ => bernoulliMeasure true false (⟨1/2, by norm_num, by norm_num⟩ : unitInterval)\n  | .refresh _ _ => bernoulliMeasure true false ε\n  | .choice _ v => by\n      letI : Nonempty (G.neighborSet v) := ⟨⟨(hNbr v).choose, (hNbr v).choose_spec⟩⟩\n      let α := G.neighborSet v\n      let p : PMF α := PMF.ofFintype (fun _ => (Fintype.card α : ℝ≥0∞)⁻¹) (by\n        rw [Finset.sum_const, nsmul_eq_mul]\n        exact ENNReal.mul_inv_cancel (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)\n          (ENNReal.natCast_ne_top _))\n      exact p.toMeasure",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All these inputs and the initial bits are mutually independent.",
+      "id": "joint-independence",
+      "lean_fragment": "  coordinate : (i : NoisyVoterRepeatCoord V) → Ω → noisyVoterRepeatValue G i\n  measurable_coordinate : ∀ i, Measurable (coordinate i)\n  independent : iIndepFun coordinate P\n  laws : ∀ i, HasLaw (coordinate i) (noisyVoterRepeatCoordinateLaw G ε hasNeighbor i) P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the synchronous update, $X_s(v)$ is the fresh bit on a refresh and is $X_{s-1}(w)$ otherwise.",
+      "id": "synchronous-update",
+      "lean_fragment": "def noisyVoterRepeatOpinion (x : (i : NoisyVoterRepeatCoord V) → Ω → noisyVoterRepeatValue G i) :\n    ℕ → V → Ω → Bool\n  | 0, v, ω => x (.initial v) ω\n  | t+1, v, ω => if x (.refresh (t+1) v) ω then x (.fresh (t+1) v) ω\n      else noisyVoterRepeatOpinion x t ((x (.choice (t+1) v) ω).val) ω",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\zeta_i=\\mathbf{1}_{\\{X_i(u)=X_{i+d}(u)\\}}$",
+      "id": "repetition-indicator",
+      "lean_fragment": "    (if noisyVoterRepeatOpinion x i u ω = noisyVoterRepeatOpinion x (i+d) u ω then 1 else 0 : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $W_t=\\sum_{i=1}^{t}\\zeta_i$ be the number of repetitions at lag $d$ for start times $1$ through $t$.",
+      "id": "unnormalized-count",
+      "lean_fragment": "    (u : V) (d t : ℕ) : Ω → ℝ :=\n  fun ω => ∑ i ∈ Finset.Icc 1 t,\n    (if noisyVoterRepeatOpinion x i u ω = noisyVoterRepeatOpinion x (i+d) u ω then 1 else 0 : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Can $\\operatorname{Var}(W_t)=o(t)$ as $t\\to\\infty$ for some such graph, observation vertex, noise, and lag?",
+      "id": "sublinear-variance",
+      "lean_fragment": "    ∃ (P : Measure Ω) (M : NoisyVoterRepeatModel G P) (u : V) (d : ℕ),\n      1 ≤ d ∧ (fun t : ℕ => variance (noisyVoterRepeatCount M.coordinate u d t) P) =o[atTop]\n        (fun t => (t : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-83472e1207a052a5dcc8c5b53a84545658d19bd2",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the synchronous process and fixes the affirmative existence claim for sublinear variance of the unnormalized count. A fixed TrureTuring theorem provides a disproof.",
+      "credit": "Itai Benjamini, Hagai Helman Tov and Maksim Zhukovskii ask the question and establish the upper bound and variance dichotomy in arXiv:2207.01224v2. TrureTuring supplies the formal disproof.",
+      "motivation": "Equation (7) bounds the variance of the local repetition count by a constant times the number of starts. The question asks whether this variance can grow sublinearly.",
+      "statement": "Let $G$ be a connected, locally finite simple graph, possibly infinite, with at least one neighbor at each vertex. Choose a vertex $u$ and fix a noise parameter $0<\\varepsilon<1$ and a positive integer lag $d$. Initially the opinions $X_0(v)$ are independent fair bits. At each positive integer time $s$ and vertex $v$, independently sample a refresh indicator of law $\\mathrm{Bernoulli}(\\varepsilon)$, a fresh fair bit, and a uniformly chosen neighbor $w$ of $v$. All these inputs and the initial bits are mutually independent. In the synchronous update, $X_s(v)$ is the fresh bit on a refresh and is $X_{s-1}(w)$ otherwise.\n\nWrite $\\zeta_i=\\mathbf{1}_{\\{X_i(u)=X_{i+d}(u)\\}}$ and let $W_t=\\sum_{i=1}^{t}\\zeta_i$ be the number of repetitions at lag $d$ for start times $1$ through $t$. Can $\\operatorname{Var}(W_t)=o(t)$ as $t\\to\\infty$ for some such graph, observation vertex, noise, and lag?",
+      "title": "Can the repetition-count variance of the noisy voter model be sublinear?"
+    },
+    "zh": {
+      "contribution": "Lean 目标定义同步过程，并将未归一化重复计数方差为次线性的可能性固定为存在命题。TrureTuring 的固定声明否证所有满足条件的实例。",
+      "credit": "Itai Benjamini、Hagai Helman Tov 和 Maksim Zhukovskii 在 arXiv:2207.01224v2 中提出问题并证明方差上界及二分结论。TrureTuring 提供形式化否证。",
+      "motivation": "式 (7) 给出局部重复计数方差随起始时刻数线性增长的上界。作者询问该方差能否次线性增长。",
+      "statement": "设 $G$ 为连通的局部有限简单图，允许是无限图，且每个顶点都有至少一个邻点。选取观测顶点 $u$，固定噪声参数 $0<\\varepsilon<1$ 和正整数滞后 $d$。初始意见 $X_0(v)$ 是相互独立的公平比特。对每个正整数时刻 $s$ 和顶点 $v$，分别抽取服从 $\\mathrm{Bernoulli}(\\varepsilon)$ 的重抽指示量、一个新的公平比特，以及从 $v$ 的邻点中均匀抽取的邻点 $w$。这些输入与初始比特在所有位置上相互独立。每一步同步更新。发生重抽时，$X_s(v)$ 取新的公平比特，否则取 $X_{s-1}(w)$。\n\n记 $\\zeta_i=\\mathbf{1}_{\\{X_i(u)=X_{i+d}(u)\\}}$，令 $W_t=\\sum_{i=1}^{t}\\zeta_i$ 为起始时刻从 $1$ 到 $t$、滞后为 $d$ 的重复计数。是否存在这样的图、观测顶点、噪声参数和滞后，使得 $t\\to\\infty$ 时 $\\operatorname{Var}(W_t)=o(t)$？",
+      "title": "带噪声投票模型的重复计数方差能否为次线性？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-210419-FADA-NoisyVoterRepetitionVariance",
+  "review_scope": {
+    "boundary_cases": "Noise is strictly between zero and one and lag is at least one. Uniform copying requires nonempty neighbor sets. The time-zero count is empty and the limit follows natural times tending to infinity.",
+    "correspondence": {
+      "conclusion": "There exist qualifying model and observation choices such that the variance of the count is little-o of t along natural time.",
+      "correspondence": "The input laws implement the p. 2 model, the recursion copies from the preceding time, and the indicator and sum give the statistic in equation (7). The existential target fixes the affirmative answer.",
+      "definitions": "Target.lean defines the graph model, four independent coordinate families, synchronous update, equality indicator and unnormalized closed-interval count.",
+      "hypotheses": "The graph is connected, simple and locally finite with nonempty neighbor sets. The model has independent inputs with the prescribed laws, strictly interior noise and a fixed positive integer lag.",
+      "reviewer": "site-review-Lj-RTJgqeWB2xRjvEcuxkApe93N_XZMyA5Zb-MmmIWI",
+      "scope": "This audit covers the discrete-time repetition variance question in §2.2. The rooted-graph distinguishability conjecture and the questions in §7 have separate scopes.",
+      "source_statement": "arXiv:2207.01224v2, §2.2, printed and PDF p. 6 asks whether the variance of the sum of the first t repetition indicators can be sublinear. The model and indicators come from §§1–2."
+    },
+    "dependencies": "The frozen target uses Mathlib for graph connectivity, probability laws, indexed independence, variance and filters. The later disproof belongs to the fixed TrureTuring declaration.",
+    "domains": "Finite and infinite locally finite connected simple graphs are admitted. The vertex belongs to the graph, and the chosen probability space and measure realize all input coordinates.",
+    "nonvacuity": "On the graph consisting of one edge take noise one half and lag one. Independent initial and fresh bits, independent Bernoulli refresh indicators and constant neighbor choices give the product model.",
+    "preparer": "site-publication-83472e1207a052a5dcc8c5b53a84545658d19bd2",
+    "reviewer": "site-review-Lj-RTJgqeWB2xRjvEcuxkApe93N_XZMyA5Zb-MmmIWI",
+    "source_sha256": "cf384bcc82f7454ed789c0c493d9e104932b1ec378207e1d2778d0548ec90862",
+    "target_digest": "d548ec66c3c9bfb9dccdef468c7f87f1aabd589540410d63206c011ee49b5ad4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Itai Benjamini",
+      "Hagai Helman Tov",
+      "Maksim Zhukovskii"
+    ],
+    "locator": "§2.2, printed and PDF p. 6, the question immediately after equation (7) and before Lemma 2.3. The model is defined in §1, p. 2, and the positive lag and repetition indicator in §2, pp. 3–5.",
+    "path": "README.md",
+    "prior_credit": "Benjamini, Helman Tov and Zhukovskii prove the upper bound in equation (7) and the asymptotic dichotomy in Lemma 2.3. The fixed TrureTuring Lean declaration proves that the variance is never sublinear for this model at any vertex and positive lag, answering the question in the negative.",
+    "revision": "83472e1207a052a5dcc8c5b53a84545658d19bd2",
+    "sha256": "cf384bcc82f7454ed789c0c493d9e104932b1ec378207e1d2778d0548ec90862"
+  },
+  "source_digest": "cf384bcc82f7454ed789c0c493d9e104932b1ec378207e1d2778d0548ec90862",
+  "sources": {
+    "README.md": {
+      "sha256": "cf384bcc82f7454ed789c0c493d9e104932b1ec378207e1d2778d0548ec90862"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Probability.Distributions.Uniform\nimport Mathlib.Probability.Independence.InfinitePi\n\nopen MeasureTheory ProbabilityTheory Filter\nopen scoped BigOperators ENNReal\n\n/-- Independent inputs to the synchronous discrete-time noisy voter model. -/\ninductive NoisyVoterRepeatCoord (V : Type*)\n  | initial : V → NoisyVoterRepeatCoord V\n  | fresh : ℕ → V → NoisyVoterRepeatCoord V\n  | refresh : ℕ → V → NoisyVoterRepeatCoord V\n  | choice : ℕ → V → NoisyVoterRepeatCoord V\n  deriving DecidableEq\n\nvariable {V Ω : Type} (G : SimpleGraph V) [G.LocallyFinite]\n\nabbrev noisyVoterRepeatValue : NoisyVoterRepeatCoord V → Type\n  | .initial _ => Bool\n  | .fresh _ _ => Bool\n  | .refresh _ _ => Bool\n  | .choice _ v => ↥(G.neighborSet v)\n\nprivate instance noisyVoterRepeatNeighborMeasurable (v : V) :\n    MeasurableSpace ↥(G.neighborSet v) := ⊤\n\nprivate instance noisyVoterRepeatValueMeasurable :\n    (i : NoisyVoterRepeatCoord V) → MeasurableSpace (noisyVoterRepeatValue G i)\n  | .initial _ => Bool.instMeasurableSpace\n  | .fresh _ _ => Bool.instMeasurableSpace\n  | .refresh _ _ => Bool.instMeasurableSpace\n  | .choice _ v => noisyVoterRepeatNeighborMeasurable G v\n\nnoncomputable def noisyVoterRepeatCoordinateLaw\n    (ε : unitInterval) (hNbr : ∀ v, ∃ w, G.Adj v w) :\n    (i : NoisyVoterRepeatCoord V) → Measure (noisyVoterRepeatValue G i)\n  | .initial _ => bernoulliMeasure true false (⟨1/2, by norm_num, by norm_num⟩ : unitInterval)\n  | .fresh _ _ => bernoulliMeasure true false (⟨1/2, by norm_num, by norm_num⟩ : unitInterval)\n  | .refresh _ _ => bernoulliMeasure true false ε\n  | .choice _ v => by\n      letI : Nonempty (G.neighborSet v) := ⟨⟨(hNbr v).choose, (hNbr v).choose_spec⟩⟩\n      let α := G.neighborSet v\n      let p : PMF α := PMF.ofFintype (fun _ => (Fintype.card α : ℝ≥0∞)⁻¹) (by\n        rw [Finset.sum_const, nsmul_eq_mul]\n        exact ENNReal.mul_inv_cancel (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)\n          (ENNReal.natCast_ne_top _))\n      exact p.toMeasure\n\nstructure NoisyVoterRepeatModel [MeasurableSpace Ω] (P : Measure Ω) where\n  probability : IsProbabilityMeasure P\n  connected : G.Connected\n  hasNeighbor : ∀ v, ∃ w, G.Adj v w\n  ε : unitInterval\n  positiveNoise : 0 < (ε : ℝ)\n  belowOne : (ε : ℝ) < 1\n  coordinate : (i : NoisyVoterRepeatCoord V) → Ω → noisyVoterRepeatValue G i\n  measurable_coordinate : ∀ i, Measurable (coordinate i)\n  independent : iIndepFun coordinate P\n  laws : ∀ i, HasLaw (coordinate i) (noisyVoterRepeatCoordinateLaw G ε hasNeighbor i) P\n\nvariable {G}\n\n/-- The opinion at a vertex, with copying from the preceding time step. -/\ndef noisyVoterRepeatOpinion (x : (i : NoisyVoterRepeatCoord V) → Ω → noisyVoterRepeatValue G i) :\n    ℕ → V → Ω → Bool\n  | 0, v, ω => x (.initial v) ω\n  | t+1, v, ω => if x (.refresh (t+1) v) ω then x (.fresh (t+1) v) ω\n      else noisyVoterRepeatOpinion x t ((x (.choice (t+1) v) ω).val) ω\n\n/-- The unnormalized repetition count over the start times 1 through t. -/\nnoncomputable def noisyVoterRepeatCount\n    (x : (i : NoisyVoterRepeatCoord V) → Ω → noisyVoterRepeatValue G i)\n    (u : V) (d t : ℕ) : Ω → ℝ :=\n  fun ω => ∑ i ∈ Finset.Icc 1 t,\n    (if noisyVoterRepeatOpinion x i u ω = noisyVoterRepeatOpinion x (i+d) u ω then 1 else 0 : ℝ)\n\n/-- The affirmative proposition in the question asked after equation (7). -/\ndef wishpool_target_prop : Prop :=\n  ∃ (V : Type) (G : SimpleGraph V) (localFinite : G.LocallyFinite)\n    (Ω : Type) (measurable : MeasurableSpace Ω),\n    letI : G.LocallyFinite := localFinite\n    letI : MeasurableSpace Ω := measurable\n    ∃ (P : Measure Ω) (M : NoisyVoterRepeatModel G P) (u : V) (d : ℕ),\n      1 ≤ d ∧ (fun t : ℕ => variance (noisyVoterRepeatCount M.coordinate u d t) P) =o[atTop]\n        (fun t => (t : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "d548ec66c3c9bfb9dccdef468c7f87f1aabd589540410d63206c011ee49b5ad4"
+  },
+  "target_id": "proposition"
+}

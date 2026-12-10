@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finite graphs and infinite locally finite graphs qualify. An isolated singleton has no uniform neighbor draw.",
+      "clause": "graph-domain",
+      "conclusion": "The selected vertex is used for both observations in every repetition test on Target lines 73–75.",
+      "definitions": "SimpleGraph gives an undirected loopless adjacency relation, and LocallyFinite gives finite neighbor sets at each vertex.",
+      "dependencies": "Target lines 40–47 put uniform mass on the neighbor subtype determined by adjacency.",
+      "hypotheses": "The local-finiteness binder and Model.connected and Model.hasNeighbor require connectivity and a neighbor at every vertex.",
+      "nonvacuity": "The graph consisting of one edge satisfies connectivity and local finiteness and has one neighbor at each vertex.",
+      "quantifiers": "The vertex type and graph are existentially chosen, and u is an actual vertex of that graph.",
+      "scope_and_credit": "Section 1, p. 2 introduces the connected graph and selected vertex. Its uniform neighbor law determines the effective graph domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The noise endpoints and lag zero are excluded. Lag one is admitted, including on a bipartite graph.",
+      "clause": "noise-and-lag",
+      "conclusion": "The noise controls the Bernoulli refresh law, and the lag offsets the second observation in each equality test.",
+      "definitions": "The real coercion of M.ε is the noise parameter. The lag d is quantified as a natural number on Target line 83.",
+      "dependencies": "Target line 39 uses the same ε for each refresh marginal, and line 75 uses the same d at each start time.",
+      "hypotheses": "The two model fields impose the strict noise inequalities, and Target line 84 requires 1 ≤ d.",
+      "nonvacuity": "Noise one half and lag one satisfy the scalar conditions, for example on the graph consisting of one edge.",
+      "quantifiers": "The model carries one chosen noise value and the same chosen natural lag is used at all start times.",
+      "scope_and_credit": "The strict noise range comes from §1, p. 2, and the positive integer lag is fixed in §2, pp. 3–4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero initializes every opinion. The repetition sum begins with the start time one.",
+      "clause": "initial-opinions",
+      "conclusion": "The time-zero opinions initialize the process and enter later observations through previous-step copying.",
+      "definitions": "Each initial coordinate is Boolean with the Bernoulli one-half law, and the time-zero recursion reads it.",
+      "dependencies": "The initial law, Boolean value type, HasLaw field and time-zero equation on Target line 66 specify the initialization together.",
+      "hypotheses": "The fair marginal is imposed by Model.laws and joint independence by Model.independent on Target lines 58–59.",
+      "nonvacuity": "A Bernoulli one-half coordinate at each vertex exists on the product probability space of input laws.",
+      "quantifiers": "There is one initial coordinate for each vertex, and joint independence applies to the entire initial family.",
+      "scope_and_credit": "Section 1, p. 2 states that the opinions assigned at time zero are independent Bernoulli one-half variables.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree one the uniform neighbor draw is deterministic and still participates in the joint independence condition.",
+      "clause": "update-input-laws",
+      "conclusion": "These three marginal laws supply the inputs read by the synchronous positive-time branch.",
+      "definitions": "The refresh Boolean has true probability ε, the fresh Boolean has true probability one half, and neighbor mass is inverse degree.",
+      "dependencies": "The HasLaw field on Target line 59 enforces the specified marginal measure for each measurable coordinate.",
+      "hypotheses": "Local finiteness gives finite neighbor subtypes, and Model.hasNeighbor makes their cardinalities positive.",
+      "nonvacuity": "On the single edge the fresh and refresh coordinates can be drawn independently and the neighbor laws are point masses.",
+      "quantifiers": "The refresh indicator, fresh opinion and neighbor choice are indexed separately for each update time and vertex.",
+      "scope_and_credit": "The p. 2 update law assigns the fair fresh opinion, Bernoulli refresh indicator and uniform neighbor draw.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index includes unused update inputs at time zero. Independent copies with the same laws extend the positive-time family.",
+      "clause": "joint-independence",
+      "conclusion": "The independent input family determines a process whose opinions can be dependent through their shared history.",
+      "definitions": "The coordinate index has four distinct families, and iIndepFun expresses independence under the measure P.",
+      "dependencies": "Boolean coordinates and the discrete neighbor subtype carry the measurable structures used by iIndepFun and HasLaw.",
+      "hypotheses": "The model includes a probability measure, measurable coordinates, every marginal law and joint independence.",
+      "nonvacuity": "The product of the coordinate measures gives a model with independence and the required marginals, including for a single edge.",
+      "quantifiers": "Indexed independence covers the whole family across vertices, times and input kinds, including the initial coordinates.",
+      "scope_and_credit": "This expresses the independent input sampling convention of §1 and the time-indexed update construction used in §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first copy reads a time-zero opinion. Each subsequent copying branch decreases time by exactly one.",
+      "clause": "synchronous-update",
+      "conclusion": "A copied opinion is taken from the preceding time, so all vertices follow the synchronous discrete-time update.",
+      "definitions": "At positive time the refresh flag selects the new opinion, while the copying branch reads the chosen neighbor one time step earlier.",
+      "dependencies": "The recursion uses the four typed coordinate constructors and identifies s with t+1, so the recursive call is at s−1.",
+      "hypotheses": "The time-zero opinion comes from the initial coordinate and the neighbor coordinate always selects an adjacent vertex.",
+      "nonvacuity": "Each branch evaluates on every sample. The copying coordinate supplies an actual member of the neighbor subtype.",
+      "quantifiers": "The recursion computes the opinion for every natural time, vertex and sample of the chosen probability model.",
+      "scope_and_credit": "The model equation in §1, p. 2 gives this same refresh and previous-time copying rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive lag gives distinct times. Opinion equality can arise through shared history or independent refreshes.",
+      "clause": "repetition-indicator",
+      "conclusion": "Each addend is exactly the repetition indicator of the paper for the corresponding start index.",
+      "definitions": "The real-valued conditional is one when the two Boolean opinions agree and zero otherwise.",
+      "dependencies": "The synchronous recursion supplies both Boolean operands, and the finite sum treats each conditional value as real.",
+      "hypotheses": "Both opinions use the same model and sample, and their time indices are i and i+d.",
+      "nonvacuity": "On the single edge with noise one half and lag one, refreshing at both times gives equality and inequality positive probabilities.",
+      "quantifiers": "Each start index i uses the same vertex u and the same chosen positive lag d.",
+      "scope_and_credit": "Section 2, pp. 5–6 uses equality of opinions at the same vertex at indices i and i+d.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t=0 the sum is empty. At positive t the final observation time is t+d and the final start is t.",
+      "clause": "unnormalized-count",
+      "conclusion": "W_t is the unnormalized statistic in equation (7), with exactly t addends for t positive.",
+      "definitions": "Finset.Icc 1 t is the closed natural interval, and the integrand is the real-valued repetition indicator.",
+      "dependencies": "The count uses the opinion recursion and the equality conditional and supplies the random variable for variance.",
+      "hypotheses": "The same model, selected vertex and fixed positive lag are used in all terms of the count.",
+      "nonvacuity": "At t=1 the count is one repetition indicator. The range for each natural t is between zero and t.",
+      "quantifiers": "For every natural cutoff t, the sum ranges through every integer starting time from one to t inclusive.",
+      "scope_and_credit": "Section 2.2, pp. 5–6 sums ζ₁ through ζₜ in equation (7) and in the question that follows.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The limit filter discards the finite initial segment, so the zero denominator at t=0 does not affect the assertion.",
+      "clause": "sublinear-variance",
+      "conclusion": "The affirmative possibility is sublinear variance, equivalently a variance-to-time ratio tending to zero along positive natural times.",
+      "definitions": "Variance is taken under the chosen measure P, and little-o at natural atTop uses the real-valued comparison t.",
+      "dependencies": "For each t the count is measurable from the coordinate mappings and bounded by t, giving well-defined real variance.",
+      "hypotheses": "The count comes from a valid NoisyVoterRepeatModel and the positive-lag conjunct applies to the same d used in the count.",
+      "nonvacuity": "The model assumptions have product-space examples, and little-o is a substantive requirement on their variance.",
+      "quantifiers": "The graph, model and hence noise, observation vertex and positive lag are existential witnesses chosen before the limit.",
+      "scope_and_credit": "The question after equation (7) belongs to the three paper authors. They give the upper bound and dichotomy, and TrureTuring supplies the later disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4af25fc9ade132f4b3c8d84ef89c85eb09052cbf7b86767e994c15d035d4ea96",
+  "repository": "lean4human/L4H-20261209-210419-FADA-NoisyVoterRepetitionVariance",
+  "reviewer_operation": "site-review-Lj-RTJgqeWB2xRjvEcuxkApe93N_XZMyA5Zb-MmmIWI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The nine clauses cover the graph and observation vertex, scalar parameters, initial opinions, update marginals, joint independence, the synchronous recursion, equality tests, the full count and the existential little-o assertion. Finite nonempty neighbor sets implement uniform neighbor choice in §1. The indicator from §2 and the unnormalized sum in §2.2 use the same vertex and lag. Equation (7) and Lemma 2.3 are literature context. The frozen target states the affirmative possibility asked between them, and the upstream universal negation answers it.",
+  "source_digest": "cf384bcc82f7454ed789c0c493d9e104932b1ec378207e1d2778d0548ec90862",
+  "target_id": "proposition"
+}
